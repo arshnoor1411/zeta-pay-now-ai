@@ -4,6 +4,7 @@ import {
   OnModuleDestroy,
   Logger,
 } from '@nestjs/common';
+import { applicationConfig } from 'config/application-config';
 import { Kafka, Producer, Consumer, EachMessagePayload } from 'kafkajs';
 
 @Injectable()
@@ -14,7 +15,7 @@ export class KafkaService implements OnModuleInit, OnModuleDestroy {
 
   private kafka = new Kafka({
     clientId: 'zeta-pay-now',
-    brokers: ['localhost:9092'],
+    brokers: [applicationConfig.kafka.host || 'kafka:9092'],
   });
 
   async onModuleInit() {

@@ -89,3 +89,42 @@ curl -X POST http://localhost:3000/payments/decide \
 - Kafka producer publishes to `payment.decided` topic.
 - Can run locally via Kafka installed on Mac/Linux.
 - Messages printed to stdout for verification.
+
+## 9. Run with Docker Compose
+
+Build and start all services (Postgres, Kafka, Zookeeper, Payment Service):
+
+```bash
+docker-compose up --build
+```
+
+Test the API
+
+```bash
+curl -X POST http://localhost:3000/payments/decide \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: test-api-key" \
+  -d '{
+    "customerId": "c_123",
+    "amount": 125.50,
+    "currency": "USD",
+    "payeeId": "p_789",
+    "idempotencyKey": "uuid-1"
+  }'
+```
+
+Example Response
+
+```bash
+{
+  "decision": "review",
+  "reasons": ["recent_disputes", "amount_above_daily_threshold"],
+  "agentTrace": [
+    {"step": "plan", "detail": "Check balance, risk, and limits"},
+    {"step": "tool:getBalance", "detail": "balance=300.00"},
+    {"step": "tool:getRiskSignals", "detail": "recent_disputes=2, device_change=true"},
+    {"step": "tool:recommend", "detail": "route to manual review"}
+  ],
+  "requestId": "req_abc123"
+}
+```

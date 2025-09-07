@@ -12,11 +12,11 @@ import { MetricModule } from './metric/metric.module';
   imports: [
     TypeOrmModule.forRoot({
       type: 'postgres',
-      host: applicationConfig.db.host,
+      host: applicationConfig.db.host || 'localhost',
       port: 5432,
-      username: applicationConfig.db.user,
-      password: applicationConfig.db.password,
-      database: applicationConfig.db.name,
+      username: applicationConfig.db.user || 'postgres',
+      password: applicationConfig.db.password || 'postgres',
+      database: applicationConfig.db.name || 'payments',
       autoLoadEntities: true,
       synchronize: true,
     }),
