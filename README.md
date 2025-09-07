@@ -101,9 +101,9 @@ docker-compose up --build
 Test the API
 
 ```bash
-curl -X POST http://localhost:3000/payments/decide \
+curl -X POST http://localhost:3000/payment/decide \
   -H "Content-Type: application/json" \
-  -H "X-API-Key: test-api-key" \
+  -H "X-API-Key: supersecret123" \
   -d '{
     "customerId": "c_123",
     "amount": 125.50,
